@@ -1,10 +1,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
+import { getCurrentUser } from "../services/session";
 
 export type RegisterState = {
   errors: {
@@ -62,4 +64,15 @@ export const registerUser = async (
   const passwordHash = await bcrypt.hash(password, 10);
   await db.insert(users).values({ username, name, passwordHash });
   redirect("/login");
+};
+
+export const generateToken = async () => {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  const token = crypto.randomUUID();
+  await db.update(users).set({ token }).where(eq(users.id, user.id));
+  revalidatePath("/me");
 };
