@@ -11,6 +11,11 @@ export type CreateBlogState = {
     author?: string;
     url?: string;
   };
+  values?: {
+    title: string;
+    author: string;
+    url: string;
+  };
 };
 
 export const createBlog = async (
@@ -38,7 +43,7 @@ export const createBlog = async (
   }
 
   if (Object.keys(errors).length > 0) {
-    return { errors };
+    return { errors, values: { title, author, url } };
   }
 
   await addBlog(title, author, url);
