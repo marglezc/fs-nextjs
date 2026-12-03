@@ -8,6 +8,13 @@
       "when": 1796284350312,
       "tag": "0000_dapper_glorian",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796284912599,
+      "tag": "0001_wise_pretty_boy",
+      "breakpoints": true
     }
   ]
 }
