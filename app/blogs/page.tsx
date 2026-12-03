@@ -8,13 +8,7 @@ const Blogs = async ({
 }) => {
   const { filter } = await searchParams;
   const filterTerm = filter?.trim() ?? "";
-
-  const sortedBlogs = [...getBlogs()].sort((a, b) => b.likes - a.likes);
-  const blogs = filterTerm
-    ? sortedBlogs.filter((blog) =>
-        blog.title.toLowerCase().includes(filterTerm.toLowerCase())
-      )
-    : sortedBlogs;
+  const blogs = await getBlogs(filterTerm || undefined);
 
   return (
     <div>
