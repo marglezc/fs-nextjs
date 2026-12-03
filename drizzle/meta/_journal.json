@@ -15,6 +15,13 @@
       "when": 1796284912599,
       "tag": "0001_wise_pretty_boy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796285597999,
+      "tag": "0002_tricky_agent_zero",
+      "breakpoints": true
     }
   ]
 }
