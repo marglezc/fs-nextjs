@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getBlogById } from "../../services/blogs";
+import { likeBlog } from "../../actions/blogs";
 
 const BlogPage = async ({
   params,
@@ -21,6 +22,10 @@ const BlogPage = async ({
         URL: <a href={blog.url}>{blog.url}</a>
       </p>
       <p>{blog.likes} likes</p>
+      <form action={likeBlog}>
+        <input type="hidden" name="id" value={blog.id} />
+        <button type="submit">like</button>
+      </form>
     </div>
   );
 };
