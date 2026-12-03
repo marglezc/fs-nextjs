@@ -20,46 +20,59 @@ const NewBlog = () => {
   }, [state, showNotification, router]);
 
   return (
-    <div>
-      <h2>Create a new blog</h2>
-      <form action={formAction}>
+    <div className="max-w-md mx-auto border rounded p-6">
+      <h2 className="text-2xl font-bold mb-4">Create a new blog</h2>
+      <form action={formAction} className="space-y-4">
         <div>
-          <label htmlFor="title">Title</label>{" "}
+          <label htmlFor="title" className="block font-medium mb-1">
+            Title
+          </label>
           <input
             id="title"
             type="text"
             name="title"
             defaultValue={state.values?.title}
+            className="w-full border rounded px-3 py-2"
           />
           {state.errors.title && (
-            <p style={{ color: "red" }}>{state.errors.title}</p>
+            <p className="text-red-600 text-sm mt-1">{state.errors.title}</p>
           )}
         </div>
         <div>
-          <label htmlFor="author">Author</label>{" "}
+          <label htmlFor="author" className="block font-medium mb-1">
+            Author
+          </label>
           <input
             id="author"
             type="text"
             name="author"
             defaultValue={state.values?.author}
+            className="w-full border rounded px-3 py-2"
           />
           {state.errors.author && (
-            <p style={{ color: "red" }}>{state.errors.author}</p>
+            <p className="text-red-600 text-sm mt-1">{state.errors.author}</p>
           )}
         </div>
         <div>
-          <label htmlFor="url">URL</label>{" "}
+          <label htmlFor="url" className="block font-medium mb-1">
+            URL
+          </label>
           <input
             id="url"
             type="text"
             name="url"
             defaultValue={state.values?.url}
+            className="w-full border rounded px-3 py-2"
           />
           {state.errors.url && (
-            <p style={{ color: "red" }}>{state.errors.url}</p>
+            <p className="text-red-600 text-sm mt-1">{state.errors.url}</p>
           )}
         </div>
-        <button type="submit" data-testid="create-blog-button">
+        <button
+          type="submit"
+          data-testid="create-blog-button"
+          className="w-full py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors font-semibold cursor-pointer"
+        >
           Create
         </button>
       </form>
