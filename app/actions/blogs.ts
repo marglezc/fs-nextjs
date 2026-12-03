@@ -2,8 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { and, eq } from "drizzle-orm";
 import { auth } from "@/auth";
+import { db } from "@/db";
+import { readingList } from "@/db/schema";
 import { addBlog, incrementLikes } from "../services/blogs";
+import { getCurrentUser } from "../services/session";
 
 export type CreateBlogState = {
   errors: {
@@ -57,4 +61,30 @@ export const likeBlog = async (formData: FormData) => {
   await incrementLikes(id);
   revalidatePath(`/blogs/${id}`);
   revalidatePath("/blogs");
+};
+
+export const addToReadingList = async (formData: FormData) => {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  const blogId = Number(formData.get("blogId"));
+  const existing = await db.query.readingList.findFirst({
+    where: and(
+      eq(readingList.userId, user.id),
+      eq(readingList.blogId, blogId)
+    ),
+  });
+
+  if (!existing) {
+    await db.insert(readingList).values({
+      userId: user.id,
+      blogId,
+      read: false,
+    });
+  }
+
+  revalidatePath(`/blogs/${blogId}`);
+  revalidatePath("/me");
 };

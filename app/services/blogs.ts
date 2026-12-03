@@ -1,6 +1,6 @@
-import { desc, eq, ilike } from "drizzle-orm";
+import { and, desc, eq, ilike } from "drizzle-orm";
 import { db } from "../../db";
-import { blogs } from "../../db/schema";
+import { blogs, readingList } from "../../db/schema";
 import { getCurrentUser } from "./session";
 
 export const getBlogs = async (filter?: string) => {
@@ -21,7 +21,16 @@ export const addBlog = async (title: string, author: string, url: string) => {
   if (!user) {
     throw new Error("Not logged in");
   }
-  await db.insert(blogs).values({ title, author, url, userId: user.id });
+  const [inserted] = await db
+    .insert(blogs)
+    .values({ title, author, url, userId: user.id })
+    .returning();
+
+  await db.insert(readingList).values({
+    userId: user.id,
+    blogId: inserted.id,
+    read: false,
+  });
 };
 
 export const incrementLikes = async (id: number) => {
@@ -32,4 +41,21 @@ export const incrementLikes = async (id: number) => {
       .set({ likes: blog.likes + 1 })
       .where(eq(blogs.id, id));
   }
+};
+
+export const getReadingList = async (userId: number) => {
+  return db.query.readingList.findMany({
+    where: eq(readingList.userId, userId),
+    with: { blog: true },
+  });
+};
+
+export const isInReadingList = async (userId: number, blogId: number) => {
+  const existing = await db.query.readingList.findFirst({
+    where: and(
+      eq(readingList.userId, userId),
+      eq(readingList.blogId, blogId)
+    ),
+  });
+  return Boolean(existing);
 };

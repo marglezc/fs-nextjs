@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { getBlogById } from "../../services/blogs";
-import { likeBlog } from "../../actions/blogs";
+import { getBlogById, isInReadingList } from "../../services/blogs";
+import { getCurrentUser } from "../../services/session";
+import { addToReadingList, likeBlog } from "../../actions/blogs";
 
 const BlogPage = async ({
   params,
@@ -13,6 +14,12 @@ const BlogPage = async ({
   if (!blog) {
     notFound();
   }
+
+  const currentUser = await getCurrentUser();
+  const canAddToReadingList =
+    currentUser &&
+    blog.userId !== currentUser.id &&
+    !(await isInReadingList(currentUser.id, blog.id));
 
   return (
     <div data-testid="blog-detail" className="border rounded p-6 space-y-4">
@@ -44,6 +51,18 @@ const BlogPage = async ({
             like
           </button>
         </form>
+        {canAddToReadingList && (
+          <form action={addToReadingList}>
+            <input type="hidden" name="blogId" value={blog.id} />
+            <button
+              type="submit"
+              data-testid="add-to-reading-list-button"
+              className="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 cursor-pointer"
+            >
+              add to reading list
+            </button>
+          </form>
+        )}
       </div>
     </div>
   );

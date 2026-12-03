@@ -29,6 +29,13 @@
       "when": 1796285722007,
       "tag": "0003_exotic_doctor_faustus",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796285765263,
+      "tag": "0004_spotty_shiva",
+      "breakpoints": true
     }
   ]
 }
